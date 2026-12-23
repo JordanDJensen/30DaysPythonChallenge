@@ -6,7 +6,6 @@ sentence1 = word1 + space + word2 + space + word3 + space + word4
 print(sentence1)
 
 # Concatenate the string 'Coding', 'For' , 'All' to a single string, 'Coding For All'.
-
 word_one, word_two, word_three = "Coding", "For", "All"
 sentence2 = word_one + space + word_two + space + word_three
 print(sentence2)
@@ -35,7 +34,8 @@ print(company.swapcase())
 new_company = company[7:14]
 print(new_company)
 
-# # Check if Coding For All string contains a word Coding using the method index, find or other methods.
+# Check if Coding For All string contains a word Coding using the method index, find or other methods.
+print(company.find("Coding"))
 
 # Replace the word coding in the string 'Coding For All' to Python.
 print(company.replace("Coding", "Python"))
@@ -95,8 +95,10 @@ print(sentence3.find("because"))
 print(sentence3.rfind("because"))
 
 # # Slice out the phrase 'because because because' in the following sentence: 'You cannot end a sentence with because because because is a conjunction'
-# # Find the position of the first occurrence of the word 'because' in the following sentence: 'You cannot end a sentence with because because because is a conjunction'
-# # Slice out the phrase 'because because because' in the following sentence: 'You cannot end a sentence with because because because is a conjunction'
+start = sentence3.find("because because because")
+end = start + len("because because because")
+
+print(sentence3[start:end])
 
 # Does 'Coding For All' start with a substring Coding?
 print(company.startswith("Coding"))
@@ -105,8 +107,53 @@ print(company.startswith("Coding"))
 print(company.endswith("coding"))
 
 
-# # '   Coding For All      '  , remove the left and right trailing spaces in the given string.
-# # Which one of the following variables return True when we use the method isidentifier():
+#'   Coding For All      '  , remove the left and right trailing spaces in the given string.
+space_sentence = "   Coding For All      "
+print(" ".join(space_sentence.split()))
+# Which one of the following variables return True when we use the method isidentifier():
 # # 30DaysOfPython
-# # thirty_days_of_python
-# # The following list contains the names of some of python libraries: ['Django', 'Flask', 'Bottle', 'Pyramid', 'Falcon']. Join the list with a hash with space string.
+challenge_one = "30DaysOfPython"
+print(challenge_one.isidentifier())
+# thirty_days_of_python
+challenge_two = "thirty_days_of_python"
+print(challenge_two.isidentifier())
+# The following list contains the names of some of python libraries: ['Django', 'Flask', 'Bottle', 'Pyramid', 'Falcon']. Join the list with a hash with space string.
+p_libaries = ["Django", "Flask", "Bottle", "Pyramid", "Falcon"]
+print("#" + " #".join(p_libaries))
+
+# Use the new line escape sequence to separate the following sentences.
+challenge_three = "I am enjoying this challenge \nI just wonder what is next"
+print(challenge_three)
+
+# Use a tab escape sequence to write the following lines.
+# Name      Age     Country   City
+# Asabeneh  250     Finland   Helsinki
+
+challenge_four = "Name\t Age\t Country\t City\nJordan\t 32\t USA\t\t Sandy"
+print(challenge_four)
+
+# Use the string formatting method to display the following:
+# radius = 10
+# area = 3.14 * radius ** 2
+# The area of a circle with radius 10 is 314 meters square.
+
+radius = 10
+area = 3.14 * radius**2
+format_sentence = "The area of a circle with radius %d is %d meters square." % (
+    radius,
+    area,
+)
+
+print(format_sentence)
+
+
+a = 8
+b = 6
+
+print("{} + {} = {}".format(a, b, a + b))
+print("{} - {} = {}".format(a, b, a - b))
+print("{} * {} = {}".format(a, b, a * b))
+print("{} / {} = {}".format(a, b, a / b))
+print("{} % {} = {}".format(a, b, a % b))
+print("{} // {} = {}".format(a, b, a // b))
+print("{} ** {} = {}".format(a, b, a**b))
